@@ -7,7 +7,7 @@ require (
 	github.com/SENERGY-Platform/gin-middleware v0.14.5
 	github.com/SENERGY-Platform/go-service-base/struct-logger v0.8.2
 	github.com/SENERGY-Platform/models/go v0.0.0-20261124133222-4fa8ec1f8523
-	github.com/SENERGY-Platform/permissions-v2 v1.2.1
+	github.com/SENERGY-Platform/permissions-v2 v1.2.2
 	github.com/Shopify/sarama v1.38.1
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/gin-contrib/requestid v1.0.10
