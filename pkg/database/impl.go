@@ -214,6 +214,36 @@ func (this *impl) GetColumns(table string) (columns []string, err error) {
 	return this.queryStrings("SELECT column_name FROM information_schema.columns where table_name = $1 AND table_schema = 'public';", this.sql, table)
 }
 
+// GetColumnsWithNumeric returns the columns in the same order as GetColumns and marks the numeric ones.
+func (this *impl) GetColumnsWithNumeric(table string) (columns []string, numeric map[string]bool, err error) {
+	rows, err := this.sql.Query("SELECT column_name, data_type FROM information_schema.columns where table_name = $1 AND table_schema = 'public';", table)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer rows.Close()
+	columns = []string{}
+	numeric = map[string]bool{}
+	for rows.Next() {
+		var name, dataType string
+		err = rows.Scan(&name, &dataType)
+		if err != nil {
+			return nil, nil, err
+		}
+		columns = append(columns, name)
+		numeric[name] = numericDataTypes[dataType]
+	}
+	return columns, numeric, rows.Err()
+}
+
+var numericDataTypes = map[string]bool{
+	"smallint":         true,
+	"integer":          true,
+	"bigint":           true,
+	"real":             true,
+	"double precision": true,
+	"numeric":          true,
+}
+
 func (this *impl) FindMatchingRulesWithOwnerInfo(table string, userIds []string, roles []string, limitToRuleIds []string, tx *sql.Tx) (rules []model.Rule, err error) {
 	query := fmt.Sprintf("SELECT DISTINCT ON (\"%s\".\"%s\".\"Group\") \"%s\".\"%s\".* "+ // only one rule per Group
 		"FROM information_schema.tables, \"%s\".\"%s\" WHERE information_schema.tables.table_schema = 'public' "+ // table is in schema public

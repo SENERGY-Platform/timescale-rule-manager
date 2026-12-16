@@ -35,6 +35,7 @@ type DB interface {
 	FindMatchingRulesWithOwnerInfo(table string, userIds []string, roles []string, limitToRuleIds []string, tx *sql.Tx) (rules []model.Rule, err error)
 	FindDeviceTables(deviceId string) (tables []string, err error)
 	GetColumns(table string) (columns []string, err error)
+	GetColumnsWithNumeric(table string) (columns []string, numeric map[string]bool, err error)
 	Exec(query string, tx *sql.Tx) (result sql.Result, err error)
 	Lock() error
 	Unlock() error

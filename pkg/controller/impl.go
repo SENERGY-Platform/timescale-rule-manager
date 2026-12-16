@@ -345,7 +345,7 @@ func (this *impl) applyRulesForTable(table string, useDeleteTemplateInstead bool
 	}
 
 	if len(rules) > 0 {
-		tableInfo.Columns, err = this.db.GetColumns(table)
+		tableInfo.Columns, tableInfo.NumericColumns, err = this.db.GetColumnsWithNumeric(table)
 		if err != nil {
 			return false, http.StatusInternalServerError, err
 		}

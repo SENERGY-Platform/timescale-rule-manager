@@ -67,5 +67,6 @@ type TableInfo struct {
 	ExportId       string
 	ShortExportId  string
 	Columns        []string
+	NumericColumns map[string]bool
 	Timezone       string
 }
